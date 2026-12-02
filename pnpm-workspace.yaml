@@ -1,0 +1,5 @@
+# No install script runs. esbuild's only makes its start faster: its binary comes as an optional dependency.
+allowBuilds:
+  esbuild: false
+minimumReleaseAgeExclude:
+  - '@postyard-mail/sdk@0.1.0'

@@ -1,0 +1,74 @@
+{
+  "name": "@postyard-mail/convex",
+  "version": "0.1.0",
+  "description": "Convex component for Postyard email: verified webhooks in a table, drafts and sends at most once per key",
+  "keywords": ["convex", "component", "postyard", "email", "inbox", "webhooks", "drafts"],
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/convex-postyard/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/convex-postyard.git"
+  },
+  "license": "MIT",
+  "author": "Postyard",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./test": "./src/test.ts",
+    "./_generated/component": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./_generated/component.js": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./convex.config": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./convex.config.js": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/client/index.js",
+  "types": "./dist/client/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "codegen": "convex codegen --component-dir ./src/component",
+    "prepack": "pnpm build",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md",
+    "test": "vitest run",
+    "typecheck": "pnpm build && tsc --noEmit && tsc -p example/convex"
+  },
+  "dependencies": {
+    "@postyard-mail/sdk": "~0.1.0"
+  },
+  "peerDependencies": {
+    "convex": "^1.50.0"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "5.0.0",
+    "@types/node": "24.10.1",
+    "convex": "1.50.0",
+    "convex-test": "0.0.71",
+    "typescript": "5.9.3",
+    "vite": "8.3.7",
+    "vitest": "4.1.12"
+  }
+}
